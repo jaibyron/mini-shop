@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
+import { Alert, Text, TextInput, Pressable, StyleSheet } from "react-native";
 import { Spacer } from "../../Spacer";
 import { SubHeading } from "../Common";
 import { BorderedView } from "../../BorderedView";
@@ -40,7 +40,7 @@ export function Part01Ex05() {
         ]}
         disabled={!isFormValid(name, email)}
         onPress={() => {
-          console.log("Pressed");
+          showAlert();
         }}
       >
         <Text style={styles.submitButtonText}>Submit</Text>
@@ -60,15 +60,36 @@ function isFormValid(name: string, email: string) {
   return isValid;
 }
 
+const showAlert = () => {
+  Alert.alert(
+    "Success!", // Title
+    "Your form is valid", // Body
+    [
+      // {
+      //   text: "Cancel",
+      //   onPress: () => console.log("Cancelled"),
+      //   style: "cancel",
+      // },
+      {
+        text: "OK",
+        onPress: () => console.log("Confirmed"),
+      },
+    ],
+  );
+};
+
 export const styles = StyleSheet.create({
   input: {
     marginVertical: 8,
     paddingHorizontal: 8,
+    // Set vertical padding explicitly: Android adds its own default padding,
+    // which clipped the text inside a fixed 32px height.
+    paddingVertical: 8,
     borderWidth: 1,
     borderColor: "black",
     borderRadius: 8,
     backgroundColor: "white",
-    height: 32,
+    minHeight: 40,
   },
   submitButton: {
     alignItems: "center",
@@ -76,7 +97,6 @@ export const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: "black",
     borderRadius: 8,
-    // backgroundColor: "red",
   },
   submitButtonBackGroundEnabled: {
     backgroundColor: "red",

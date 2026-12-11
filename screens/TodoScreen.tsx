@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     backgroundColor: "lightgrey",
   },
   textInput: {
-    height: 40,
+    minHeight: 40,
     padding: 8,
     marginHorizontal: 16,
     borderWidth: 1,

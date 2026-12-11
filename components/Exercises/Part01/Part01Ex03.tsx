@@ -45,6 +45,9 @@ export const styles = StyleSheet.create({
   },
   ex3textInput: {
     padding: 10,
+    minHeight: 80,
+    // Android centres multiline text vertically by default; iOS starts at the top.
+    textAlignVertical: "top",
     borderColor: "#000",
     borderWidth: 1,
     borderRadius: 8,

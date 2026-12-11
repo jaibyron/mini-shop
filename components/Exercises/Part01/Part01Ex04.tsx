@@ -15,6 +15,9 @@ export function Part01Ex04() {
       <SubHeading text="Exercise 4: Theme Switcher" />
       <Spacer />
       <Switch
+        // Android's Switch stretches to the parent's width (and draws at the
+        // right edge); iOS uses a fixed size. Pin it to the left on both.
+        style={{ alignSelf: "flex-start" }}
         trackColor={{ false: "#767577", true: "#1dc822" }}
         thumbColor={"#f4f3f4"}
         ios_backgroundColor="#3e3e3e"
