@@ -40,7 +40,7 @@ export function Part01Ex05() {
         ]}
         disabled={!isFormValid(name, email)}
         onPress={() => {
-          showAlert();
+          showAlert(name, email);
         }}
       >
         <Text style={styles.submitButtonText}>Submit</Text>
@@ -60,10 +60,10 @@ function isFormValid(name: string, email: string) {
   return isValid;
 }
 
-const showAlert = () => {
+const showAlert = (name: string, email: string) => {
   Alert.alert(
     "Success!", // Title
-    "Your form is valid", // Body
+    `Your name ${name} and email ${email} form is valid`, // Body
     [
       // {
       //   text: "Cancel",
@@ -82,14 +82,11 @@ export const styles = StyleSheet.create({
   input: {
     marginVertical: 8,
     paddingHorizontal: 8,
-    // Set vertical padding explicitly: Android adds its own default padding,
-    // which clipped the text inside a fixed 32px height.
-    paddingVertical: 8,
     borderWidth: 1,
     borderColor: "black",
     borderRadius: 8,
     backgroundColor: "white",
-    minHeight: 40,
+    height: 32,
   },
   submitButton: {
     alignItems: "center",
