@@ -16,7 +16,10 @@ export function Part01Ex06() {
   };
   return (
     <BorderedView>
-      <SubHeading text="Exercise 6: Quantity Selector" />
+      <SubHeading
+        text="Exercise 6: Quantity Selector"
+        detail="Build a product quantity selector"
+      />
       <Spacer />
       <View style={styles.row}>
         {/* Buttons, stacked vertically (like a Column inside a Row) */}

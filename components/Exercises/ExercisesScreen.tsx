@@ -4,10 +4,62 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Spacer } from "../Spacer";
 import { MainHeading, SubHeading, CommonStyles } from "./Common";
 import { Part01 } from "./Part01/Part01";
-export default function GeneralUiScreen() {
+
+import { Host, List, ListItem } from "@expo/ui";
+import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { ExercisesStackParamList } from "../../types/navigation";
+
+const exercises = [
+  { id: "1", title: "Part 1: useState Fundamentals" },
+  { id: "2", title: "Part 2: useEffect Basics" },
+  { id: "3", title: "Part 3: useEffect Advanced Patterns" },
+  { id: "4", title: "Part 4: Combining useState and useEffect" },
+  { id: "5", title: "Part 5: Combining useMemo & useCallback" },
+  { id: "6", title: "Part 6: Combining useRef" },
+  { id: "7", title: "Part 7: Combining useReducer" },
+];
+
+export default function ExercisesScreen() {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<ExercisesStackParamList>>();
+
+  return (
+    <SafeAreaView edges={["left", "right"]} style={styles.container}>
+      <Host style={{ flex: 1 }}>
+        <List>
+          {exercises.map((item) => (
+            <ListItem
+              key={item.id}
+              onPress={() =>
+                navigation.navigate("ExerciseDetail", {
+                  id: item.id,
+                  title: item.title,
+                })
+              }
+              trailing={
+                // ListItem needs a fixed size here, or the icon's slot
+                // stretches and the chevron is no longer right-aligned.
+                <View style={styles.chevron}>
+                  <Ionicons name="chevron-forward" size={16} color="gray" />
+                </View>
+              }
+            >
+              {item.title}
+            </ListItem>
+          ))}
+        </List>
+      </Host>
+    </SafeAreaView>
+  );
+}
+
+export function GeneralUiScreen02() {
   return (
     <SafeAreaView edges={["left", "right"]} style={styles.container}>
       <ScrollView automaticallyAdjustKeyboardInsets>
+        <MainHeading text="Part 1: useState Fundamentals" />
         <Part01 />
         <MainHeading text="Part 2: useEffect Basics" />
         <View style={CommonStyles.borderedView}>
@@ -79,5 +131,9 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     paddingHorizontal: 16,
     paddingVertical: 16,
+  },
+  chevron: {
+    width: 16,
+    height: 16,
   },
 });

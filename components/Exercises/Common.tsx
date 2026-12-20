@@ -1,12 +1,43 @@
-import { StyleSheet, Text } from "react-native";
+import { Alert, Pressable, StyleSheet, Text } from "react-native";
 
-export const MainHeading = ({ text }: { text: string }) => {
+type MainHeadingProps = {
+  text: string;
+};
+
+type SubHeadingProps = {
+  text: string;
+  detail?: string;
+};
+
+export function MainHeading({ text }: MainHeadingProps) {
   return <Text style={CommonStyles.mainHeading}>{text}</Text>;
-};
+}
 
-export const SubHeading = ({ text }: { text: string }) => {
-  return <Text style={CommonStyles.subHeading}>{text}</Text>;
-};
+export function SubHeading({ text, detail }: SubHeadingProps) {
+  return (
+    <Pressable
+      disabled={!detail}
+      onPress={() => {
+        if (detail) showAlert(text, detail);
+      }}
+    >
+      <Text style={CommonStyles.subHeading}>{text}</Text>
+    </Pressable>
+  );
+}
+
+export function showAlert(title: string, exerciseDetailText: string) {
+  Alert.alert(
+    `${title}`, // Title
+    `${exerciseDetailText}`, // Body
+    [
+      {
+        text: "OK",
+        //onPress: () => console.log("Confirmed"),
+      },
+    ],
+  );
+}
 
 export const CommonStyles = StyleSheet.create({
   container: {
@@ -21,8 +52,8 @@ export const CommonStyles = StyleSheet.create({
     textDecorationLine: "underline",
   },
   subHeading: {
-    fontSize: 14,
-    fontWeight: "300",
+    fontSize: 16,
+    fontWeight: "500",
     textDecorationLine: "underline",
   },
   borderedView: {

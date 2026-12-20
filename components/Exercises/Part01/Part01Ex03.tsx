@@ -10,7 +10,10 @@ export function Part01Ex03() {
 
   return (
     <BorderedView>
-      <SubHeading text="Exercise 3: Character Counter" />
+      <SubHeading
+        text="Exercise 3: Character Counter"
+        detail="Create a TextInput with a live character count display."
+      />
       <Spacer />
       <TextInput
         editable

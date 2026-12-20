@@ -106,7 +106,11 @@ export function Part01Ex01() {
 
   return (
     <BorderedView>
-      <SubHeading text="Exercise 1: Counter" />
+      <SubHeading
+        text="Exercise 1: Counter"
+        detail="Build a counter with increment and decrement buttons.
+"
+      />
       <Spacer />
 
       <View style={styles.row}>

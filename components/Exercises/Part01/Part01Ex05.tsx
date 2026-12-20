@@ -10,7 +10,10 @@ export function Part01Ex05() {
 
   return (
     <BorderedView>
-      <SubHeading text="Exercise 5: Form with Multiple Fields" />
+      <SubHeading
+        text="Exercise 5: Form with Multiple Fields"
+        detail="Create a form with name and email inputs, plus a submit button."
+      />
 
       <Spacer height={8} />
       <Text>Name:</Text>

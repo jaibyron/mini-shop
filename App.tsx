@@ -9,10 +9,13 @@ import ProductsScreen from "./screens/ProductsScreen";
 import CartScreen from "./screens/CartScreen";
 import ShoppingBasket from "./components/ShoppingBasket";
 import TodoScreen from "./screens/TodoScreen";
-import GeneralUiScreen from "./components/Exercises/GeneralUiScreen";
+import ExercisesScreen from "./components/Exercises/ExercisesScreen";
+import ExerciseDetailScreen from "./components/Exercises/ExerciseDetailScreen";
+import { ExercisesStackParamList } from "./types/navigation";
 
 const Tab = createBottomTabNavigator();
 const ShopStack = createNativeStackNavigator();
+const ExercisesStack = createNativeStackNavigator<ExercisesStackParamList>();
 
 function ShopStackScreen() {
   return (
@@ -33,6 +36,28 @@ function ShopStackScreen() {
         }}
       />
     </ShopStack.Navigator>
+  );
+}
+
+function ExercisesStackScreen() {
+  return (
+    <ExercisesStack.Navigator>
+      <ExercisesStack.Screen
+        name="Exercises"
+        component={ExercisesScreen}
+        options={{
+          title: "Exercises",
+        }}
+      />
+      <ExercisesStack.Screen
+        name="ExerciseDetail"
+        component={ExerciseDetailScreen}
+        options={({ route }) => ({
+          title: route.params.title,
+          headerBackButtonDisplayMode: "minimal",
+        })}
+      />
+    </ExercisesStack.Navigator>
   );
 }
 
@@ -74,9 +99,9 @@ export default function App() {
           />
           <Tab.Screen
             name="exercises"
-            component={GeneralUiScreen}
+            component={ExercisesStackScreen}
             options={{
-              title: "React Native State Management Exercises",
+              headerShown: false,
               tabBarLabel: "Exercises",
               tabBarIcon: ({ color, size, focused }) => (
                 <Ionicons

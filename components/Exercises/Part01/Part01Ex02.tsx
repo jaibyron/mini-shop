@@ -9,7 +9,10 @@ export function Part01Ex02() {
 
   return (
     <BorderedView>
-      <SubHeading text="Exercise 2: Toggle Visibility" />
+      <SubHeading
+        text="Exercise 2: Toggle Visibility"
+        detail="Add a button that shows/hides a secret message."
+      />
       <Spacer />
       <View style={{ flexDirection: "row" }}>
         <View style={styles.ex2showButton}>

@@ -12,7 +12,10 @@ export function Part01Ex04() {
 
   return (
     <BorderedView>
-      <SubHeading text="Exercise 4: Theme Switcher" />
+      <SubHeading
+        text="Exercise 4: Theme Switcher"
+        detail="Build a light/dark theme toggle that changes the screen's appearance."
+      />
       <Spacer />
       <Switch
         // Android's Switch stretches to the parent's width (and draws at the
