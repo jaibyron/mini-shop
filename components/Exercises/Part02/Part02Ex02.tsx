@@ -30,7 +30,7 @@ export function Part02Ex02() {
         <Pressable
           style={styles.button}
           onPress={() => {
-            setIsRunning(!isRunning);
+            setIsRunning((prev) => !prev);
           }}
         >
           <Text style={styles.buttonText}>{isRunning ? "Pause" : "Start"}</Text>
@@ -47,15 +47,15 @@ export function Part02Ex02() {
       </View>
     </BorderedView>
   );
-
-  function formattedTime(seconds: number): string {
-    const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
-    const remainingSeconds = String(seconds % 60).padStart(2, "0");
-    return `${minutes}:${remainingSeconds}`;
-  }
 }
 
-export const styles = StyleSheet.create({
+function formattedTime(seconds: number): string {
+  const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const remainingSeconds = String(seconds % 60).padStart(2, "0");
+  return `${minutes}:${remainingSeconds}`;
+}
+
+const styles = StyleSheet.create({
   timer: {
     fontSize: 24,
     fontWeight: "bold",
