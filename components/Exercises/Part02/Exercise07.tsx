@@ -11,7 +11,7 @@ export function Exercise07() {
   useEffect(() => {
     console.log("Count changed to:", counter);
     return () => {
-      console.log("useEffect Cleanup : Part02Ex01");
+      console.log("useEffect Cleanup : Exercise07");
     };
   }, [counter]);
 
