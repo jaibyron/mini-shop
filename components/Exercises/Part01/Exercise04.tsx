@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Text, View, Switch, Appearance } from "react-native";
+import { Text, View, Switch } from "react-native";
 import { Spacer } from "../../Spacer";
 import { SubHeading } from "../Common";
 import { BorderedView } from "../../BorderedView";
 
-export function Part01Ex04() {
+export function Exercise04() {
   const [isDark, setIsDark] = useState(false);
   const toggleSwitch = () => {
     setIsDark((previous) => !previous);

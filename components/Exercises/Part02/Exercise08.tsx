@@ -4,7 +4,7 @@ import { Spacer } from "../../Spacer";
 import { SubHeading } from "../Common";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-export function Part02Ex02() {
+export function Exercise08() {
   const [seconds, setSeconds] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
 

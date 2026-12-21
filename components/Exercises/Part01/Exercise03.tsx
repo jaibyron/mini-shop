@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { TextInput, StyleSheet, Text, View } from "react-native";
+import { TextInput, StyleSheet, Text } from "react-native";
 import { Spacer } from "../../Spacer";
 import { SubHeading } from "../Common";
 import { BorderedView } from "../../BorderedView";
 
-export function Part01Ex03() {
-  const [ex3value, ex3onChangeText] = useState("Useless Multiline Placeholder");
-  const [ex3textColour, ex3setColour] = useState("black");
+export function Exercise03() {
+  const [text, setText] = useState("Useless Multiline Placeholder");
+  const [textColour, setTextColour] = useState("black");
 
   return (
     <BorderedView>
@@ -21,16 +21,14 @@ export function Part01Ex03() {
         numberOfLines={4}
         maxLength={200}
         onChangeText={(text) => {
-          ex3setColour(getTextColour(text.length));
-          ex3onChangeText(text);
+          setTextColour(getTextColour(text.length));
+          setText(text);
         }}
-        value={ex3value}
+        value={text}
         style={styles.ex3textInput}
       />
       <Spacer />
-      <Text style={{ color: ex3textColour }}>
-        {ex3value.length}/100 characters
-      </Text>
+      <Text style={{ color: textColour }}>{text.length}/100 characters</Text>
     </BorderedView>
   );
 }

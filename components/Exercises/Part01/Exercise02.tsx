@@ -4,7 +4,7 @@ import { Spacer } from "../../Spacer";
 import { SubHeading } from "../Common";
 import { BorderedView } from "../../BorderedView";
 
-export function Part01Ex02() {
+export function Exercise02() {
   const [buttonVisible, setButtonVisible] = useState(true);
 
   return (

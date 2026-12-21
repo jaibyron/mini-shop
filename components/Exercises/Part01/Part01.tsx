@@ -1,20 +1,20 @@
-import { View } from "react-native";
-import { Part01Ex05 } from "./Part01Ex05";
-import { Part01Ex01 } from "./Part01Ex01";
-import { Part01Ex02 } from "./Part01Ex02";
-import { Part01Ex03 } from "./Part01Ex03";
-import { Part01Ex04 } from "./Part01Ex04";
-import { Part01Ex06 } from "./Part01Ex06";
+import { Exercise05 } from "./Exercise05";
+import { Exercise01 } from "./Exercise01";
+import { Exercise02 } from "./Exercise02";
+import { Exercise03 } from "./Exercise03";
+import { Exercise04 } from "./Exercise04";
+import { Exercise06 } from "./Exercise06";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export function Part01() {
   return (
-    <View>
-      <Part01Ex01 />
-      <Part01Ex02 />
-      <Part01Ex03 />
-      <Part01Ex04 />
-      <Part01Ex05 />
-      <Part01Ex06 />
-    </View>
+    <SafeAreaView edges={["left", "right"]}>
+      <Exercise01 />
+      <Exercise02 />
+      <Exercise03 />
+      <Exercise04 />
+      <Exercise05 />
+      <Exercise06 />
+    </SafeAreaView>
   );
 }

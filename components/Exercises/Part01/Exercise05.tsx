@@ -4,7 +4,7 @@ import { Spacer } from "../../Spacer";
 import { SubHeading } from "../Common";
 import { BorderedView } from "../../BorderedView";
 
-export function Part01Ex05() {
+export function Exercise05() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 

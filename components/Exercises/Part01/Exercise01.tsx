@@ -44,7 +44,7 @@ import { BorderedView } from "../../BorderedView";
  * native views that differ. Flutter does the same thing with its Element
  * tree. Here, the only thing that changes is the Text showing the number.
  */
-export function Part01Ex01() {
+export function Exercise01() {
   const [counter, setCounter] = useState(0);
 
   // ── Key difference from Flutter: `counter` is a snapshot ─────────────

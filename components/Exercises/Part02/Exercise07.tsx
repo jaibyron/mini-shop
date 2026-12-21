@@ -1,29 +1,33 @@
+import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-
 import { Spacer } from "../../Spacer";
 import { SubHeading } from "../Common";
 import { BorderedView } from "../../BorderedView";
-import { useState } from "react";
+import { Ionicons } from "@expo/vector-icons";
 
-export function Part01Ex06() {
-  const [quantity, setQuanity] = useState(1);
-  const ITEM_PRICE = 9.99;
-  const increment = () => setQuanity((prev) => Math.min(prev + 1, 10));
-  const decrement = () => setQuanity((prev) => Math.max(prev - 1, 1));
-  const itemText = () => {
-    return quantity > 1 ? "items" : "item";
-  };
+export function Exercise07() {
+  const [counter, setCounter] = useState(0);
+
+  useEffect(() => {
+    console.log("Count changed to:", counter);
+    return () => {
+      console.log("useEffect Cleanup : Part02Ex01");
+    };
+  }, [counter]);
+
+  const increment = () => setCounter((prev) => prev + 1);
+  const decrement = () => setCounter((prev) => prev - 1);
+
   return (
     <BorderedView>
       <SubHeading
-        text="Exercise 6: Quantity Selector"
-        detail="Build a product quantity selector"
+        text="Exercise 7: Console Logger"
+        detail="Log a message every time a counter value changes."
       />
       <Spacer />
+
       <View style={styles.row}>
-        {/* Buttons, stacked vertically (like a Column inside a Row) */}
-        <View style={styles.buttonContainer}>
+        <View style={styles.column}>
           <Pressable style={styles.circleButton} onPress={increment}>
             <Ionicons name="add" size={24} color="white" />
           </Pressable>
@@ -31,19 +35,8 @@ export function Part01Ex06() {
             <Ionicons name="remove" size={24} color="white" />
           </Pressable>
         </View>
-
-        {/* The current value. This is the only native view that actually
-            changes when a button is tapped. */}
         <View style={styles.valueContainer}>
-          <Text style={styles.valueText}>
-            {quantity} {itemText()} :{" "}
-          </Text>
-        </View>
-
-        <View style={styles.valueContainer}>
-          <Text style={styles.valueText}>
-            £{(quantity * ITEM_PRICE).toFixed(2)}
-          </Text>
+          <Text style={styles.valueText}>{counter}</Text>
         </View>
       </View>
     </BorderedView>
@@ -54,8 +47,7 @@ export const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
   },
-  buttonContainer: {
-    flex: 1,
+  column: {
     flexDirection: "column",
   },
   circleButton: {
@@ -68,12 +60,12 @@ export const styles = StyleSheet.create({
     marginVertical: 4,
   },
   valueContainer: {
-    flex: 2,
+    flex: 1,
     flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
   },
   valueText: {
-    fontSize: 24,
+    fontSize: 48,
   },
 });
