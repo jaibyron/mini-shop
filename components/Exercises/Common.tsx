@@ -39,6 +39,37 @@ export function showAlert(title: string, exerciseDetailText: string) {
   );
 }
 
+type AppButtonProps = {
+  title: string;
+  onPress: () => void;
+  disabled?: boolean;
+  colour?: string;
+};
+
+export function AppButton({
+  title,
+  onPress,
+  disabled = false,
+  colour = "red",
+}: AppButtonProps) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      android_ripple={{ color: "rgba(255,255,255,0.3)" }}
+      style={({ pressed }) => [
+        CommonStyles.button,
+        { backgroundColor: disabled ? "grey" : colour },
+        pressed && { opacity: 0.6 },
+      ]}
+    >
+      <Text style={CommonStyles.buttonText}>{title}</Text>
+    </Pressable>
+  );
+}
+
 export const CommonStyles = StyleSheet.create({
   container: {
     flex: 1,
@@ -63,5 +94,19 @@ export const CommonStyles = StyleSheet.create({
     padding: 16,
     backgroundColor: "#e1d4d4",
     marginVertical: 16,
+  },
+  button: {
+    flex: 1,
+    borderColor: "black",
+    borderRadius: 8,
+    borderWidth: 2,
+    backgroundColor: "red",
+    marginTop: 8,
+    padding: 8,
+  },
+  buttonText: {
+    color: "white",
+    fontWeight: "bold",
+    textAlign: "center",
   },
 });

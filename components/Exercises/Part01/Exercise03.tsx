@@ -6,7 +6,6 @@ import { BorderedView } from "../../BorderedView";
 
 export function Exercise03() {
   const [text, setText] = useState("Useless Multiline Placeholder");
-  const [textColour, setTextColour] = useState("black");
 
   return (
     <BorderedView>
@@ -21,14 +20,15 @@ export function Exercise03() {
         numberOfLines={4}
         maxLength={200}
         onChangeText={(text) => {
-          setTextColour(getTextColour(text.length));
           setText(text);
         }}
         value={text}
-        style={styles.ex3textInput}
+        style={styles.textInput}
       />
       <Spacer />
-      <Text style={{ color: textColour }}>{text.length}/100 characters</Text>
+      <Text style={{ color: getTextColour(text.length) }}>
+        {text.length}/100 characters
+      </Text>
     </BorderedView>
   );
 }
@@ -37,14 +37,14 @@ function getTextColour(textLength: number): string {
   return textLength > 30 ? "red" : "black";
 }
 export const styles = StyleSheet.create({
-  ex2showButton: {
+  showButton: {
     alignSelf: "flex-start",
     borderRadius: 16,
     borderWidth: 1,
     borderColor: "black",
     padding: 8,
   },
-  ex3textInput: {
+  textInput: {
     padding: 10,
     minHeight: 80,
     // Android centres multiline text vertically by default; iOS starts at the top.

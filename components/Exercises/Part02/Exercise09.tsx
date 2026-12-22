@@ -9,8 +9,7 @@ type Quote = { id: number; quote: string; author: string };
 export function Exercise09() {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
-  const [loading, setLoading] = useState(true); // true, because the first fetch starts on mount
-
+  const [loading, setLoading] = useState(true);
   const handleGetAnother = () => {
     setLoading(true);
     setReloadKey((prev) => prev + 1);
