@@ -54,6 +54,8 @@ export function Exercise11() {
       />
       <Spacer />
       {isTyping && <Text>Typing...</Text>}
+      <Spacer />
+      <Text>Searching for : {debouncedQuery}</Text>
     </BorderedView>
   );
 }
