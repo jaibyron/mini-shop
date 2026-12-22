@@ -2,7 +2,6 @@ import { ScrollView, Text } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { ExercisesStackParamList } from "../../types/navigation";
 import { CommonStyles } from "./Common";
-import { Part01 } from "./Part01/Part01";
 import { parts } from "./parts";
 
 type Props = NativeStackScreenProps<ExercisesStackParamList, "ExerciseDetail">;

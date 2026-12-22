@@ -68,7 +68,7 @@ export function Exercise10() {
       <Spacer />
       <View style={styles.buttonRow}>
         <AppButton title="Start" onPress={handleStart} disabled={isRunning} />
-        <AppButton title="Reset" onPress={handleReset} color="#302b2b" />
+        <AppButton title="Reset" onPress={handleReset} colour="#302b2b" />
       </View>
     </BorderedView>
   );
