@@ -8,6 +8,20 @@ export function Exercise11() {
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
 
+  const isTyping = query !== debouncedQuery;
+  // 1.No syncing: "Typing..." is calculated,
+  // so it can't get stuck on or off.
+  //
+
+  // 2.The search runs when its input changes: later swap the console.log
+  // for a real fetch, with the AbortController from Exercise 9.
+  //
+
+  // 3.It's the useDebounce pattern: in Exercise 38 you need to extract it into a hook,
+  // const debouncedQuery = useDebounce(query, 500), and this version is nearly there.
+  //
+
+  // First effect: Determines when the search should happen.
   useEffect(() => {
     const timeout = setTimeout(() => {
       setDebouncedQuery(query);
@@ -16,12 +30,12 @@ export function Exercise11() {
     return () => clearTimeout(timeout);
   }, [query]);
 
+  // Second effect: Determines what happens when the debounced value changes.
   useEffect(() => {
     if (debouncedQuery.trim() === "") return;
+    // API Request might go here
     console.log("Searching for:", debouncedQuery);
   }, [debouncedQuery]);
-
-  const isTyping = query !== debouncedQuery;
 
   return (
     <BorderedView>
