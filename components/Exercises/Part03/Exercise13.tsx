@@ -22,6 +22,7 @@ export function Exercise13() {
       .finally(() => setIsHydrated(true));
   }, []);
 
+  // Save on change
   useEffect(() => {
     if (!isHydrated) return;
     AsyncStorage.setItem("count", String(count));
@@ -35,7 +36,6 @@ export function Exercise13() {
       />
       <Spacer />
       <View style={styles.row}>
-        {/* Buttons, stacked vertically (like a Column inside a Row) */}
         <View style={styles.column}>
           <Pressable style={styles.circleButton} onPress={increment}>
             <Ionicons name="add" size={24} color="white" />
@@ -44,9 +44,6 @@ export function Exercise13() {
             <Ionicons name="remove" size={24} color="white" />
           </Pressable>
         </View>
-
-        {/* The current value. This is the only native view that actually
-            changes when a button is tapped. */}
         <View style={styles.valueContainer}>
           <Text style={styles.valueText}>{count}</Text>
         </View>
