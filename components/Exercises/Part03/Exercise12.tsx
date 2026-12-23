@@ -7,9 +7,12 @@ import { useEffect, useState } from "react";
 export function Exercise12() {
   const [dimensions, setDimensions] = useState<ScaledSize>();
   useEffect(() => {
-    const subscription = Dimensions.addEventListener("change", ({ window }) => {
-      setDimensions(window);
-    });
+    const subscription = Dimensions.addEventListener(
+      "change",
+      ({ window }: { window: ScaledSize }) => {
+        setDimensions(window);
+      },
+    );
 
     return () => subscription.remove();
   }, []);
