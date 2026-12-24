@@ -71,15 +71,23 @@ export function Exercise15() {
       <Spacer />
       <View style={styles.switchRow}>
         <Switch
-          onValueChange={() => {
-            setIsPolling;
-          }}
+          // Use the value the Switch passes in instead of
+          // onValueChange={() => setIsPolling((p) => !p)}
+          //
+          // Rule of thumb: if the event gives you the new value, use it.
+          // If you're calculating from the old value, use the functional form.
+          onValueChange={(newValue) => setIsPolling(newValue)}
           value={isPolling}
         />
         {isPolling ? <Text>Stop Polling</Text> : <Text>Start Polling</Text>}
       </View>
       <Spacer />
-      {quote && <Text>{quote.quote}</Text>}
+      {quote && (
+        <View style={styles.quoteColumn}>
+          {quote && <Text>{quote.quote}</Text>}
+          {quote && <Text> - {quote.author}</Text>}
+        </View>
+      )}
       <Spacer />
       <Text>Last updated:{lastUpdatedPeriodInSeconds()}</Text>
     </BorderedView>
@@ -89,6 +97,11 @@ export function Exercise15() {
 const styles = StyleSheet.create({
   switchRow: {
     flexDirection: "row",
+    gap: 20,
+    alignItems: "center",
+  },
+  quoteColumn: {
+    flexDirection: "column",
     gap: 20,
     alignItems: "center",
   },
