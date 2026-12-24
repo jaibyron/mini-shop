@@ -34,7 +34,6 @@ export function Exercise11() {
   useEffect(() => {
     if (debouncedQuery.trim() === "") return;
     // API Request might go here
-    console.log("Searching for:", debouncedQuery);
   }, [debouncedQuery]);
 
   return (

@@ -1,5 +1,4 @@
 {
   "editor.formatOnSave": true,
-  "js/ts.suggest.enabled": false,
   "js/ts.suggest.jsdoc.enabled": false
 }
