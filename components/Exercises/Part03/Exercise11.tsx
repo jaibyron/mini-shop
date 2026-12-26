@@ -1,6 +1,6 @@
 import { TextInput, StyleSheet, Text } from "react-native";
 import { BorderedView } from "../../BorderedView";
-import { SubHeading } from "../Common";
+import { CommonStyles, SubHeading } from "../Common";
 import { Spacer } from "../../Spacer";
 import { useEffect, useState } from "react";
 
@@ -44,7 +44,7 @@ export function Exercise11() {
       />
       <Spacer />
       <TextInput
-        style={styles.input}
+        style={CommonStyles.textInput}
         placeholder="Search Text"
         onChangeText={(text) => {
           setQuery(text);
@@ -58,15 +58,3 @@ export function Exercise11() {
     </BorderedView>
   );
 }
-
-const styles = StyleSheet.create({
-  input: {
-    marginVertical: 8,
-    paddingHorizontal: 8,
-    borderWidth: 1,
-    borderColor: "black",
-    borderRadius: 8,
-    backgroundColor: "white",
-    height: 32,
-  },
-});

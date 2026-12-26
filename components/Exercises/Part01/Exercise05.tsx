@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Alert, Text, TextInput, Pressable, StyleSheet } from "react-native";
 import { Spacer } from "../../Spacer";
-import { SubHeading } from "../Common";
+import { CommonStyles, SubHeading } from "../Common";
 import { BorderedView } from "../../BorderedView";
 
 export function Exercise05() {
@@ -18,7 +18,7 @@ export function Exercise05() {
       <Spacer height={8} />
       <Text>Name:</Text>
       <TextInput
-        style={styles.input}
+        style={CommonStyles.textInput}
         onChangeText={(text) => {
           setName(text);
         }}
@@ -27,7 +27,7 @@ export function Exercise05() {
       <Spacer height={8} />
       <Text>Email:</Text>
       <TextInput
-        style={styles.input}
+        style={CommonStyles.textInput}
         onChangeText={(text) => {
           setEmail(text);
         }}
@@ -82,15 +82,6 @@ const showAlert = (name: string, email: string) => {
 };
 
 export const styles = StyleSheet.create({
-  input: {
-    marginVertical: 8,
-    paddingHorizontal: 8,
-    borderWidth: 1,
-    borderColor: "black",
-    borderRadius: 8,
-    backgroundColor: "white",
-    height: 32,
-  },
   submitButton: {
     alignItems: "center",
     padding: 8,

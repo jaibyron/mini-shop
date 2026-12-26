@@ -109,4 +109,22 @@ export const CommonStyles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
   },
+  multiLineTextInput: {
+    padding: 10,
+    minHeight: 80,
+    // Android centres multiline text vertically by default; iOS starts at the top.
+    textAlignVertical: "top",
+    borderColor: "#000",
+    borderWidth: 1,
+    borderRadius: 8,
+    backgroundColor: "white",
+  },
+  textInput: {
+    minHeight: 40,
+    padding: 8,
+    marginHorizontal: 16,
+    borderWidth: 1,
+    backgroundColor: "white",
+    borderRadius: 8,
+  },
 });

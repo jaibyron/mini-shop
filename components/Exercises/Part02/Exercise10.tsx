@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { BorderedView } from "../../BorderedView";
 import { Spacer } from "../../Spacer";
-import { AppButton, showAlert, SubHeading } from "../Common";
+import { AppButton, CommonStyles, showAlert, SubHeading } from "../Common";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 
 export function Exercise10() {
@@ -56,7 +56,7 @@ export function Exercise10() {
         keyboardType="number-pad"
         maxLength={4}
         placeholder="Enter a number"
-        style={styles.textInput}
+        style={CommonStyles.textInput}
         editable={!isRunning}
       />
       <Spacer />
@@ -102,13 +102,5 @@ const styles = StyleSheet.create({
   timerText: {
     fontSize: 40,
     fontWeight: "bold",
-  },
-  textInput: {
-    padding: 10,
-    minHeight: 32,
-    borderColor: "#000",
-    borderWidth: 1,
-    borderRadius: 8,
-    backgroundColor: "white",
   },
 });
