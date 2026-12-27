@@ -21,20 +21,20 @@ const formPages: PageData[] = [
   {
     id: 1,
     fields: [
-      { key: "firstname", value: "Yusuf" },
-      { key: "middlename", value: "Ismail" },
-      { key: "lastname", value: "Byron" },
+      { key: "firstname", value: "" },
+      { key: "middlename", value: "" },
+      { key: "lastname", value: "" },
     ],
   },
   {
     id: 2,
-    fields: [{ key: "email", value: "yusuf@yusuf.com" }],
+    fields: [{ key: "email", value: "" }],
   },
   {
     id: 3,
     fields: [
-      { key: "firstLineAddress", value: "227a Withingon Road" },
-      { key: "postcode", value: "M16 8LU" },
+      { key: "firstLineAddress", value: "" },
+      { key: "postcode", value: "" },
     ],
   },
 ];
@@ -131,15 +131,20 @@ function Review({ values }: ReviewProps) {
 }
 
 function getFormData(values: FormValues): string {
-  let message: string = "";
+  let message = "";
 
   for (const page of formPages) {
     for (const data of page.fields) {
-      message = message + `${data.key}:${values[data.key]}\n\n`;
+      message = message + `${data.key}:${values[data.key]}\n`;
     }
   }
 
-  return message;
+  const x = formPages
+    .flatMap((page) => page.fields)
+    .map((f) => `${f.key}: ${values[f.key]}`)
+    .join("\n");
+
+  return x;
 }
 
 const styles = StyleSheet.create({
