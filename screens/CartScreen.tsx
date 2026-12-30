@@ -4,7 +4,7 @@ import { CartItem, clearCart } from "../store/cartSlice";
 import { CartCard } from "../components/CartCard";
 import { FlatList } from "react-native";
 import { Spacer } from "../components/Spacer";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { TabScreenView } from "../components/TabScreenView";
 
 export default function CartScreen() {
   //  A hook is a special function in React that lets a function component
@@ -29,7 +29,7 @@ export default function CartScreen() {
   const dispatch = useDispatch();
 
   return (
-    <SafeAreaView edges={["left", "right"]} style={styles.container}>
+    <TabScreenView style={styles.container}>
       <View style={styles.cartSummary}>
         <Text style={{ fontSize: 26 }}>
           Cart Total : £{getCartTotal(cartItems).toFixed(2)}
@@ -70,7 +70,7 @@ export default function CartScreen() {
           </View>
         </Pressable>
       </View>
-    </SafeAreaView>
+    </TabScreenView>
   );
 }
 

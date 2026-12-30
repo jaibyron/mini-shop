@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { FlatList } from "react-native";
 import { Spacer } from "../components/Spacer";
 import { useState } from "react";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { TabScreenView } from "../components/TabScreenView";
 
 import { TodoItem, addTodo, clearTodo, toggleTodo } from "../store/todoSlice";
 
@@ -15,7 +15,7 @@ export default function TodoScreen() {
   const [text, setText] = useState("");
 
   return (
-    <SafeAreaView edges={["left", "right"]} style={styles.container}>
+    <TabScreenView style={styles.container}>
       <View style={{ flex: 1 }}>
         <Spacer />
         <TextInput
@@ -102,7 +102,7 @@ export default function TodoScreen() {
           </View>
         )}
       </View>
-    </SafeAreaView>
+    </TabScreenView>
   );
 }
 

@@ -27,7 +27,7 @@
   },
   "scripts": {
     "start": "expo start --go",
-    "android": "expo start --android",
+    "android": "expo start --go",
     "ios": "expo start --go --ios",
     "ios:pick": "expo start --ios --device",
     "web": "expo start --web"

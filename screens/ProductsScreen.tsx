@@ -2,7 +2,7 @@ import { StyleSheet, View, FlatList, Text, Pressable } from "react-native";
 import { ProductCard } from "../components/ProductCard";
 import { addItem } from "../store/cartSlice";
 import { useDispatch } from "react-redux";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { TabScreenView } from "../components/TabScreenView";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Spacer } from "../components/Spacer";
@@ -27,7 +27,7 @@ export default function ProductsScreen() {
   };
 
   return (
-    <SafeAreaView edges={["left", "right"]} style={styles.container}>
+    <TabScreenView style={styles.container}>
       <Spacer />
       <View>
         <Pressable onPress={() => navigation.navigate("Cart")}>
@@ -54,7 +54,7 @@ export default function ProductsScreen() {
           />
         )}
       />
-    </SafeAreaView>
+    </TabScreenView>
   );
 }
 
